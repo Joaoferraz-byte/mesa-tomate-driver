@@ -70,7 +70,7 @@ in
       default = {};
       description = ''Environment variables to pass to the daemon or mode-switch service.'';
       example = lib.literalExpression ''{
-        MTM1106_CONTACT_THRESHOLD = "300";
+        MTM1106_CONTACT_THRESHOLD = "500";
         MTM1106_DEBUG_RAW = "0";
       }'';
     };

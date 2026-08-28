@@ -125,7 +125,9 @@ To disable without changing the rest of the system, remove or set `enable = fals
 
 The VID/PID is shared by rebrands of the T501 chipset. Therefore, the project does not claim that every `08f2:6811` is an MTM-1106, although it additionally requires HID interface `2`. The sequence does not have a standardized read response that allows for automatic success declaration. The dimension shown by libinput may remain the same if the tablet is not re-enumerated, if the compositor is using an old interface, or if the command was sent to the wrong interface.
 
-The project does not fix pressure, rotation, multi-monitor mapping, or event parser quality. These are later layers. First confirm the USB mode; only then adjust libinput, Niri, or a user driver. Do not add a scale transformation to hide a wrong area, as this would produce a visual false positive and lose physical resolution.
+The project does not claim a universal pressure calibration: the T501 reports an inverse height/pressure signal and different hardware conditions can move the hover range. The daemon now uses a conservative default contact threshold of `500` normalized units, above the `380` residual observed during the reported exit transition, and a `100`-unit release hysteresis. `MTM1106_CONTACT_THRESHOLD` remains available for physical calibration; choose it strictly above the maximum hover value and below the minimum intentional-contact value. The parser always reports `ABS_PRESSURE=0` while hovering or after contact release.
+
+Rotation and multi-monitor mapping remain later layers. First confirm the USB mode; only then adjust libinput, Niri, or a user driver. Do not add a scale transformation to hide a wrong area, as this would produce a visual false positive and lose physical resolution.
 
 ## References
 
