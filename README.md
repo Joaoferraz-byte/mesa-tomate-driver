@@ -138,3 +138,26 @@ Rotation and multi-monitor mapping remain later layers. First confirm the USB mo
 [5]: https://bbs.archlinux.org/viewtopic.php?id=308509 "Arch Linux: Graphic tablet cuts its work area [SOLVED]"
 [6]: https://github.com/DIGImend/digimend-kernel-drivers/issues/722 "DIGImend issue #722: MTM-1106 / T501"
 [7]: https://github.com/Joaoferraz-byte/nix-conf "User NixOS configuration"
+
+## Repository structure
+
+```text
+.
+.gitignore
+LICENSE
+Makefile
+README.md
+TESTING.md
+flake.lock
+flake.nix
+mtm1106-daemon
+nixos-module.nix
+package.nix
+src
+  └── src/mtm1106-daemon.c
+  └── src/mtm1106-mode.c
+  └── src/mtm1106-parser.c
+  └── src/mtm1106-parser.h
+tests
+  └── tests/mtm1106-parser-test.c
+```
